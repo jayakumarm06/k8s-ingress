@@ -18,8 +18,8 @@ spec:
         purpose: ingress-demo
     spec:
       containers:
-        - name: app1
-          image: 
+        - name: app-1
+          image: jaikumarm06/app1:1.0.0
           ports:
             - containerPort: 80
 
