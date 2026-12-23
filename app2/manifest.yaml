@@ -37,3 +37,29 @@ spec:
     - protocol: TCP
       port: 80 # service port
       targetPort: 80 # container port
+
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata: 
+  name: app-2
+  annotations:
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTPS": 443}]'
+    alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:us-east-1:744790409362:certificate/c54a2f10-faa3-4f98-aa91-ac78ec6176c1
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/tags: Environment=dev,Project=roboshop
+
+spec:
+  ingressClassName: alb
+  rules:
+  - host: "app2.dewsecopai.online" #Rule
+    http: # Listener
+      paths:
+      - pathType: Prefix
+        path: "/"
+        backend:
+          service:
+            name: app-2 # app-2 service get the endpoints and add them to target group
+            port:
+              number: 80
